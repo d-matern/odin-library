@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Odin Library</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      #library {
+        margin-top: 20px;
+
+        display: grid;
+        grid-template: repeat(5, 1fr) / repeat(5, 1fr);
+        grid-auto-rows: minmax(150px, 250px);
+
+        div {
+          padding: 16px;
+          border: 1px solid aquamarine;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <button id="addBookBtn" type="button">+ Add book</button>
+      <dialog id="addBookDialog">
+        <form method="dialog" id="addBookForm">
+          <div>
+            <label for="title">Title</label>
+            <input type="text" name="title" placeholder="The Hobbit" />
+          </div>
+
+          <div>
+            <label for="author">Author</label>
+            <input type="text" name="author" placeholder="J.R.R. Tolkien" />
+          </div>
+
+          <div>
+            <label for="pages">Pages</label>
+            <input
+              type="number"
+              min="1"
+              step="1"
+              name="pages"
+              placeholder="1"
+            />
+          </div>
+
+          <fieldset>
+            <legend>Is read?</legend>
+
+            <div>
+              <input type="radio" id="read1" name="read" value="true" />
+              <label for="read1">Read</label>
+            </div>
+
+            <div>
+              <input
+                type="radio"
+                id="read2"
+                name="read"
+                value="false"
+                checked
+              />
+              <label for="read2">Unread</label>
+            </div>
+          </fieldset>
+
+          <menu>
+            <button id="cancelDialog" type="reset">Cancel</button>
+            <button type="submit">Add book</button>
+          </menu>
+        </form>
+      </dialog>
+
+      <div id="library"></div>
+    </div>
+
+    <script src="scripts.js"></script>
+  </body>
+</html>
