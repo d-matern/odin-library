@@ -30,17 +30,40 @@ cancelDialogBtn.addEventListener("click", () => {
   addBookDialog.close();
 });
 
-function Book(id, title, author, pages, read) {
-  this.id = id;
-  this.title = title;
-  this.author = author;
-  this.pages = pages;
-  this.read = read;
+// function Book(id, title, author, pages, read) {
+//   this.id = id;
+//   this.title = title;
+//   this.author = author;
+//   this.pages = pages;
+//   this.read = read;
+// }
+// Book.prototype.toggleRead = function () {
+//   this.read = !this.read;
+//   console.log(this.read);
+// };
+
+class Book {
+  constructor(id, title, author, pages, read) {
+    this.id = id;
+    this.title = title;
+    this.author = author;
+    this.pages = pages;
+    this.read = read;
+  }
+
+  toggleRead() {
+    this.read = !this.read;
+    console.log(this.read);
+  }
+
+  get read() {
+    return this._read;
+  }
+
+  set read(bool) {
+    this._read = bool;
+  }
 }
-Book.prototype.toggleRead = function () {
-  this.read = !this.read;
-  console.log(this.read);
-};
 
 function addBookToLibrary(title, author, pages, read) {
   const id = crypto.randomUUID();
@@ -90,6 +113,6 @@ function clickReadBtn(bookId) {
   const book = myLibrary.find((book) => book.id === bookId);
 
   if (book) {
-    book.toggleRead();
+    book.read = !book.read;
   }
 }
